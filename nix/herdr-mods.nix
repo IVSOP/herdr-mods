@@ -7,23 +7,13 @@ let
     startSet = asItems cfg.mods;
     operator = item: asItems (item.value.herdrModDependencies or { });
   }));
-  user = if cfg.modUser == null then "" else cfg.modUser;
-  home = if cfg.modUser == null then "" else config.users.users.${cfg.modUser}.home;
-  target = builtins.hashString "sha256" (builtins.toJSON { inherit user home; });
+  home = config.users.users.${cfg.modUser}.home;
   modLinks = pkgs.linkFarm "herdr-mod-links" selectedMods;
-  syncMods = pkgs.writeShellApplication {
-    name = "sync-herdr-mods";
+  linkMods = pkgs.writeShellApplication {
+    name = "link-herdr-mods";
     runtimeInputs = [ pkgs.coreutils ];
-    runtimeEnv.HERDR_MOD_STORE_DIR = builtins.storeDir;
-    text = builtins.readFile ./sync-mods.sh;
+    text = builtins.readFile ./link-mods.sh;
   };
-  activateMods = pkgs.writeShellApplication {
-    name = "activate-herdr-mods";
-    runtimeInputs = [ pkgs.coreutils pkgs.util-linux.bin ];
-    text = builtins.readFile ./activate-mods.sh;
-  };
-  activationArgs = [ (lib.getExe syncMods) "/var/lib/herdr-mods" user home target ]
-    ++ lib.optional (selectedMods != { }) (toString modLinks);
 in
 {
   options.programs.herdr-desktop = {
@@ -46,11 +36,16 @@ in
       message = "Set programs.herdr-desktop.modUser when selecting Herdr desktop mods.";
     }];
 
-    system.activationScripts.herdrMods = {
+    system.activationScripts.herdrMods = lib.mkIf (cfg.modUser != null && selectedMods != { }) {
       deps = [ "etc" "users" ];
       text = ''
         case "''${NIXOS_ACTION:-}" in
-          switch|test) ${lib.getExe activateMods} ${lib.escapeShellArgs activationArgs} ;;
+          switch|test)
+            if [ -d ${lib.escapeShellArg home} ]; then
+              ${lib.getExe' pkgs.util-linux.bin "runuser"} -u ${lib.escapeShellArg cfg.modUser} -- \
+                ${lib.getExe linkMods} ${lib.escapeShellArgs [ "${home}/.config/herdr-app" (toString modLinks) ]}
+            fi
+            ;;
         esac
       '';
     };
