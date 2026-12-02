@@ -30,7 +30,7 @@ in
 }
 ```
 
-NixOS activation installs the selected mods and their declared companion mods into the user’s Herdr config directory. Reference the mod names in your Herdr layout.
+`nixos-rebuild switch` and `nixos-rebuild test` link the selected mods and their declared companion mods from the Nix store into the user’s Herdr config directory. Reference the mod names in your Herdr layout.
 
 ## Develop locally
 
