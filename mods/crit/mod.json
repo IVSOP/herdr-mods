@@ -1,0 +1,18 @@
+{
+  "place": "right",
+  "size": 368,
+  "title": "Crit",
+  "overlay": {
+    "kind": "dialog",
+    "width": 440,
+    "height": 540
+  },
+  "palette": [
+    {
+      "title": "Open Crit",
+      "command": "mod.open",
+      "args": { "name": "crit" },
+      "words": "review git diff comments"
+    }
+  ]
+}
