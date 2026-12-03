@@ -1,23 +1,27 @@
 # Iana for Crit
 
-A dark UI theme for [Crit](https://crit.md/) based on [Iana for Herdr](../iana-herdr/) and [Iana for VS Code](https://github.com/ivsop/iana). It brings Iana’s charcoal surfaces, amber accents, and red and green diff decorations to the browser review. Code tokens still use the Shiki theme selected in Crit.
+A dark theme for [Crit](https://crit.md/) based on [Iana for Herdr](../iana-herdr/) and [Iana for VS Code](https://github.com/ivsop/iana). It brings Iana’s charcoal surfaces, amber accents, red and green diff decorations, and syntax colors to the browser review.
 
-## Install
+## Nix
 
-Crit 0.24.0 reads `~/.crit/custom.css` from the account running the Crit server. From this directory, link the stylesheet so edits take effect on browser reload.
+The `crit-iana` package bundles the stylesheet and Shiki theme. The packaged Herdr Crit mod uses the same binary for local reviews. Iana is the default dark theme. If Crit has a saved theme preference, choose **Settings → Display → Dark theme (UI + code) → Iana**. Choose **Dark** mode to use it regardless of your system appearance.
+
+For SSH reviews, install the `crit-iana` package on the machine that runs the Crit server and make its `crit` available on the remote `PATH`.
+
+## Stock Crit
+
+Crit 0.24.0 can use the Iana UI stylesheet from `~/.crit/custom.css` on the machine running the server. From this directory, link it so edits take effect on browser reload.
 
 ```sh
 mkdir -p "$HOME/.crit"
 ln -s "$PWD/themes/iana.css" "$HOME/.crit/custom.css"
 ```
 
-If `~/.crit/custom.css` already exists, merge the rules into that file instead. Open or reload a review and choose **Dark** in Crit, or use **System** with a dark system preference. **Settings → Display → Use custom CSS** controls the stylesheet and defaults to on. Crit’s light mode keeps its selected palette. Iana appears as a stylesheet override of the current dark theme. The theme picker still lists Crit’s bundled Shiki themes.
-
-This applies to both terminal and Herdr launches. For an SSH review, put the stylesheet in `~/.crit/custom.css` on the remote host. The server serves the stylesheet to your browser through Herdr’s existing tunnel. The Herdr mod and layout need no settings changes. [Crit’s custom style documentation](https://github.com/tomasz-tomczyk/crit/blob/v0.24.0/README.md#custom-styles)
+If `~/.crit/custom.css` already exists, merge the rules into that file. Open or reload a review in **Dark** mode. **Settings → Display → Use custom CSS** controls the stylesheet and defaults to on. Stock Crit still uses one of its bundled syntax themes. [Crit’s custom style documentation](https://github.com/tomasz-tomczyk/crit/blob/v0.24.0/README.md#custom-styles)
 
 ## Syntax highlighting
 
-Crit renders code diffs and Markdown fences with Shiki. To add Iana as a selectable syntax theme, register the VS Code theme JSON under an Iana theme ID in Crit’s Pierre/Shiki build, include it in the generated palette list, and rebuild Crit. Shiki can use Iana’s TextMate `tokenColors`. Rules in `semanticTokenColors` depend on language tooling such as an LSP, which Crit’s highlighter does not use. The stylesheet can still supply the UI colors alongside a bundled Iana syntax theme. [Iana for VS Code](https://github.com/ivsop/iana/blob/master/themes/iana.json) · [Crit’s renderer documentation](https://github.com/tomasz-tomczyk/crit/blob/v0.24.0/docs/frontend-js.md#styling-contracts) · [Shiki custom themes](https://shiki.style/guide/load-theme)
+Crit renders code diffs and Markdown fences with Shiki. The bundled [Iana Shiki theme](themes/iana-shiki.json) uses the TextMate `tokenColors` from Iana for VS Code. Language-server-based semantic highlighting remains specific to editors that provide those tokens. [Iana for VS Code](https://github.com/ivsop/iana/blob/master/themes/iana.json) · [Crit’s renderer documentation](https://github.com/tomasz-tomczyk/crit/blob/v0.24.0/docs/frontend-js.md#styling-contracts)
 
 ## License
 

@@ -22,17 +22,18 @@
       packages = lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
+          critIana = import ./nix/crit-iana.nix { inherit pkgs; crit = crit.packages.${system}.crit; };
           mods = lib.genAttrs modNames (name:
             let
               options = catalog.${name} or { };
             in
             import ./nix/package-mod.nix {
               inherit pkgs source name options;
-              critExecutable = lib.getExe crit.packages.${system}.crit;
+              critExecutable = lib.getExe critIana;
               companions = lib.genAttrs (options.companions or [ ]) (dependency: mods.${dependency});
             });
         in
-        mods
+        mods // { crit-iana = critIana; }
       );
     };
 }
