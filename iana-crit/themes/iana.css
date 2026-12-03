@@ -1,0 +1,34 @@
+/* Iana for Crit 0.24.0 */
+:root[data-crit-mode="dark"] {
+  /* Crit sets its palette on <html> as inline custom properties. */
+  --crit-palette-bg: #1d1e22 !important;
+  --crit-palette-surface: #262626 !important;
+  --crit-palette-elevated: #333637 !important;
+  --crit-palette-border: #343434 !important;
+  --crit-palette-fg: #e2e2e2 !important;
+  --crit-palette-muted: #a6acb9 !important;
+  --crit-palette-accent: #fab763 !important;
+  --crit-palette-on-accent: #1d1e22 !important;
+  --crit-palette-red: #ee6a6f !important;
+  --crit-palette-green: #a3ce9e !important;
+  --crit-palette-yellow: #fab763 !important;
+  --crit-palette-orange: #fa8763 !important;
+  --crit-palette-purple: #c594c5 !important;
+
+  /* Give comment authors distinct hues from the original Iana palette. */
+  --crit-palette-author-0: #6699cc !important;
+  --crit-palette-author-1: var(--crit-palette-red) !important;
+  --crit-palette-author-2: var(--crit-palette-green) !important;
+  --crit-palette-author-3: var(--crit-palette-yellow) !important;
+  --crit-palette-author-4: var(--crit-palette-purple) !important;
+  --crit-palette-author-5: #5fb3b3 !important;
+
+  --crit-logo-fg: var(--crit-palette-fg);
+  --crit-logo-dot: var(--crit-palette-accent);
+  --crit-editor-code-bg: var(--crit-palette-surface);
+  --crit-editor-bg-hover: #2b2c2c;
+
+  /* Pierre inherits these colors into its shadow roots for diff decorations. */
+  --diffs-addition-color-override: var(--crit-palette-green);
+  --diffs-deletion-color-override: var(--crit-palette-red);
+}
