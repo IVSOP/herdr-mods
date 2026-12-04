@@ -6,6 +6,8 @@ A dark theme for [Crit](https://crit.md/) based on [Iana for Herdr](../iana-herd
 
 The `crit-iana` package bundles the stylesheet and Shiki theme. The packaged Herdr Crit mod uses the same binary for local reviews. Iana is the default dark theme. If Crit has a saved theme preference, choose **Settings → Display → Dark theme (UI + code) → Iana**. Choose **Dark** mode to use it regardless of your system appearance.
 
+The stylesheet uses Herdr's default fonts, Geist for the interface and JetBrains Mono for code. Install both on the machine running the browser. Crit's **Code font** setting can override the default.
+
 For SSH reviews, install the `crit-iana` package on the machine that runs the Crit server and make its `crit` available on the remote `PATH`.
 
 ## Stock Crit

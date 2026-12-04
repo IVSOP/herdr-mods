@@ -1,4 +1,9 @@
 /* Iana for Crit 0.24.0 */
+:root {
+  --crit-font-body: 'Geist', 'Inter', sans-serif;
+  --crit-font-mono: 'JetBrains Mono', monospace;
+}
+
 :root[data-crit-mode="dark"] {
   /* Crit sets its palette on <html> as inline custom properties. */
   --crit-palette-bg: #1d1e22 !important;
